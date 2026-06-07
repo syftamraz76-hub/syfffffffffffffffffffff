@@ -14,7 +14,6 @@
       --text:#fff7fb;
       --muted:#edcbd9;
       --pink:#ff73b3;
-      --pink2:#ff4f9a;
       --gold:#ffd17b;
       --green:#8dffc7;
       --red:#ff8f8f;
@@ -31,7 +30,6 @@
       background:
         radial-gradient(circle at 12% 12%, rgba(255,115,179,.38), transparent 28%),
         radial-gradient(circle at 90% 18%, rgba(255,209,123,.22), transparent 30%),
-        radial-gradient(circle at 50% 90%, rgba(255,79,154,.16), transparent 35%),
         linear-gradient(135deg,var(--bg1),var(--bg2));
       color:var(--text);
       overflow-x:hidden;
@@ -44,7 +42,7 @@
       pointer-events:none;
       background-image:radial-gradient(circle, rgba(255,255,255,.13) 1px, transparent 1.5px);
       background-size:28px 28px;
-      opacity:.28;
+      opacity:.25;
     }
 
     .hidden{display:none!important}
@@ -58,14 +56,17 @@
       z-index:1;
     }
 
-    .auth-box{
-      width:min(900px, 92%);
+    .auth-box,.panel,.stat{
       background:linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
       border:1px solid var(--line);
-      border-radius:34px;
       box-shadow:var(--shadow);
-      padding:28px;
       backdrop-filter:blur(18px);
+    }
+
+    .auth-box{
+      width:min(900px, 92%);
+      border-radius:34px;
+      padding:28px;
       text-align:center;
       overflow:hidden;
       position:relative;
@@ -81,17 +82,27 @@
       transform:rotate(-20deg);
     }
 
+    .logo,.mini-logo{
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#35111f;
+      box-shadow:0 16px 38px rgba(255,115,179,.28);
+    }
+
     .logo{
       width:88px;
       height:88px;
       border-radius:28px;
       margin:0 auto 14px;
-      display:grid;
-      place-items:center;
-      background:linear-gradient(135deg,var(--pink),var(--gold));
-      color:#35111f;
       font-size:44px;
-      box-shadow:0 16px 38px rgba(255,115,179,.28);
+    }
+
+    .mini-logo{
+      width:57px;
+      height:57px;
+      border-radius:20px;
+      font-size:28px;
     }
 
     h1{
@@ -232,18 +243,6 @@
       gap:12px;
     }
 
-    .mini-logo{
-      width:57px;
-      height:57px;
-      border-radius:20px;
-      display:grid;
-      place-items:center;
-      background:linear-gradient(135deg,var(--pink),var(--gold));
-      color:#35111f;
-      font-size:28px;
-      box-shadow:0 12px 30px rgba(255,115,179,.24);
-    }
-
     .brand h2{margin:0;font-size:24px}
     .brand p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
 
@@ -275,34 +274,27 @@
 
     .stats{
       display:grid;
-      grid-template-columns:repeat(3,1fr);
+      grid-template-columns:repeat(4,1fr);
       gap:12px;
       margin-bottom:18px;
     }
 
     .stat{
-      background:rgba(255,255,255,.085);
-      border:1px solid var(--line);
       border-radius:21px;
       padding:16px;
-      backdrop-filter:blur(14px);
     }
 
     .stat b{display:block;font-size:29px;color:var(--gold)}
     .stat span{color:var(--muted);font-size:13px}
 
     .panel{
-      background:linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.06));
-      border:1px solid var(--line);
       border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      backdrop-filter:blur(16px);
       overflow:hidden;
     }
 
     .nav{
       display:grid;
-      grid-template-columns:repeat(4,1fr);
+      grid-template-columns:repeat(5,1fr);
       gap:10px;
       padding:12px;
       border-bottom:1px solid var(--line);
@@ -430,6 +422,11 @@
       overflow:hidden;
     }
 
+    .admin-card{
+      border-color:rgba(255,209,123,.35);
+      background:rgba(255,209,123,.08);
+    }
+
     .item-head{
       display:flex;
       align-items:flex-start;
@@ -543,12 +540,12 @@
       transform:translateX(50%) translateY(0);
     }
 
-    .footer-note{
-      color:var(--muted);
-      text-align:center;
-      margin-top:17px;
-      line-height:1.8;
-      font-size:13px;
+    .admin-login{
+      max-width:520px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(255,255,255,.08);
+      padding:18px;
     }
 
     @media(max-width:760px){
@@ -591,7 +588,7 @@
       </div>
 
       <button id="enterBtn" class="btn">دخول</button>
-      <p class="footer-note">لازم تختار مربع سيف أو يوري قبل الدخول.</p>
+      <p class="hint">لازم تختار مربع سيف أو يوري قبل الدخول.</p>
     </section>
   </main>
 
@@ -608,6 +605,7 @@
           </span>
         </div>
       </div>
+
       <button id="logoutBtn" class="btn secondary">تغيير الطرف</button>
     </div>
 
@@ -624,6 +622,10 @@
         <b id="statForgiven">0</b>
         <span>تم الصلح</span>
       </div>
+      <div class="stat">
+        <b id="statRequests">0</b>
+        <span>طلبات رضاوة</span>
+      </div>
     </section>
 
     <section class="panel">
@@ -631,6 +633,7 @@
         <button class="tab active" data-tab="apology">تقديم اعتذار</button>
         <button class="tab" data-tab="request">طلبات رضاوة</button>
         <button class="tab" data-tab="list">قائمة النتائج</button>
+        <button class="tab" data-tab="admin">الإدارة</button>
         <button class="tab" data-tab="settings">الإعدادات</button>
       </nav>
 
@@ -733,6 +736,32 @@
           <div id="cards" class="cards"></div>
         </section>
 
+        <section id="tab-admin" class="hidden">
+          <h3 class="section-title">قائمة الإدارة</h3>
+
+          <div id="adminLogin" class="admin-login">
+            <p class="hint">ادخل رمز الإدارة عشان يظهر لك حذف كل الرسائل والتحكم.</p>
+            <div class="field">
+              <label>رمز الإدارة</label>
+              <input id="adminCodeInput" type="password" placeholder="اكتب رمز الإدارة" />
+            </div>
+            <button id="adminLoginBtn" class="btn">دخول الإدارة</button>
+          </div>
+
+          <div id="adminPanel" class="hidden">
+            <div class="actions" style="margin-bottom:15px;">
+              <button id="adminLogoutBtn" class="btn secondary">خروج من الإدارة</button>
+              <button id="deleteAllBtn" class="btn danger">حذف كل الرسائل</button>
+            </div>
+
+            <p class="hint">
+              هنا تظهر كل الاعتذارات وطلبات الرضاوة. زر الحذف هنا يحذف من السحابة مباشرة ويختفي عند الطرفين.
+            </p>
+
+            <div id="adminCards" class="cards"></div>
+          </div>
+        </section>
+
         <section id="tab-settings" class="hidden">
           <h3 class="section-title">الإعدادات</h3>
           <p class="hint">
@@ -755,7 +784,7 @@
   <div id="toast" class="toast">تم</div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
     import {
       getFirestore,
       collection,
@@ -767,7 +796,9 @@
       orderBy,
       onSnapshot,
       serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+    const ADMIN_CODE = "7777";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCWANCKDE5YhgvixWiXhEeQaCKIuRgXkmc",
@@ -790,6 +821,7 @@
 
     let selectedUser = null;
     let currentUser = localStorage.getItem("current_apology_user") || null;
+    let isAdmin = localStorage.getItem("couple_admin_login") === "yes";
     let activeTab = "apology";
     let activeFilter = "all";
     let selectedRewards = new Set();
@@ -811,10 +843,6 @@
       cloudStatus.textContent = text;
       document.getElementById("sendApologyBtn").disabled = !ok;
       document.getElementById("sendRequestBtn").disabled = !ok;
-    }
-
-    function uid(){
-      return "id_" + Date.now() + "_" + Math.random().toString(16).slice(2);
     }
 
     function otherOf(user){
@@ -864,6 +892,7 @@
       renderStats();
       switchTab(activeTab);
       renderCards();
+      renderAdmin();
     }
 
     function logout(){
@@ -878,16 +907,18 @@
     function switchTab(tab){
       activeTab = tab;
       document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab === tab));
-      ["apology","request","list","settings"].forEach(t=>{
+      ["apology","request","list","admin","settings"].forEach(t=>{
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
       });
       if(tab === "list") renderCards();
+      if(tab === "admin") renderAdmin();
     }
 
     function renderStats(){
       document.getElementById("statAll").textContent = items.length;
       document.getElementById("statPending").textContent = items.filter(i=>i.status === "pending" || i.status === "needs_more").length;
       document.getElementById("statForgiven").textContent = items.filter(i=>i.status === "forgiven" || i.status === "accepted").length;
+      document.getElementById("statRequests").textContent = items.filter(i=>i.type === "request").length;
     }
 
     function statusLabel(status){
@@ -916,6 +947,64 @@
       return arr;
     }
 
+    function renderItemCard(item, adminMode = false){
+      const rewards = item.rewards?.length
+        ? `<div class="reward-list">${item.rewards.map(r=>`<span class="reward">${escapeHTML(r)}</span>`).join("")}</div>`
+        : "";
+
+      const promise = item.promise
+        ? `<div class="promise"><b>الوعد:</b><br>${escapeHTML(item.promise)}</div>`
+        : "";
+
+      const regret = item.regret
+        ? `<div class="hint">درجة الندم: ${escapeHTML(item.regret)} / 10</div>`
+        : "";
+
+      const priority = item.priority
+        ? `<div class="hint">الأهمية: ${escapeHTML(item.priority)}</div>`
+        : "";
+
+      const replies = item.replies?.length
+        ? `<div class="replies">
+            ${item.replies.map(r=>`
+              <div class="reply">
+                <b>${escapeHTML(personName(r.from))}:</b>
+                <div>${escapeHTML(r.text)}</div>
+                <small>${formatDate(r.at)}</small>
+              </div>
+            `).join("")}
+          </div>`
+        : "";
+
+      return `
+        <article class="item-card ${adminMode ? "admin-card" : ""}" data-id="${item.id}">
+          <div class="item-head">
+            <div>
+              <h4 class="item-title">${escapeHTML(item.title)}</h4>
+              <div class="meta">
+                ${typeLabel(item.type)} من ${personName(item.from)} إلى ${personName(item.to)}
+                <br>
+                ${formatDate(item.createdAtMs)}
+              </div>
+            </div>
+            <span class="badge ${item.status}">${statusLabel(item.status)}</span>
+          </div>
+
+          ${regret}
+          ${priority}
+          ${rewards}
+
+          <div class="item-body">${escapeHTML(item.message || "بدون شرح إضافي.")}</div>
+          ${promise}
+          ${replies}
+
+          <div class="actions">
+            ${adminMode ? adminButtons(item) : actionButtons(item)}
+          </div>
+        </article>
+      `;
+    }
+
     function renderCards(){
       const box = document.getElementById("cards");
       if(!box) return;
@@ -927,63 +1016,25 @@
         return;
       }
 
-      box.innerHTML = arr.map(item=>{
-        const rewards = item.rewards?.length
-          ? `<div class="reward-list">${item.rewards.map(r=>`<span class="reward">${escapeHTML(r)}</span>`).join("")}</div>`
-          : "";
+      box.innerHTML = arr.map(item=>renderItemCard(item, false)).join("");
+    }
 
-        const promise = item.promise
-          ? `<div class="promise"><b>الوعد:</b><br>${escapeHTML(item.promise)}</div>`
-          : "";
+    function renderAdmin(){
+      const login = document.getElementById("adminLogin");
+      const panel = document.getElementById("adminPanel");
+      const box = document.getElementById("adminCards");
 
-        const regret = item.regret
-          ? `<div class="hint">درجة الندم: ${escapeHTML(item.regret)} / 10</div>`
-          : "";
+      login.classList.toggle("hidden", isAdmin);
+      panel.classList.toggle("hidden", !isAdmin);
 
-        const priority = item.priority
-          ? `<div class="hint">الأهمية: ${escapeHTML(item.priority)}</div>`
-          : "";
+      if(!isAdmin) return;
 
-        const replies = item.replies?.length
-          ? `<div class="replies">
-              ${item.replies.map(r=>`
-                <div class="reply">
-                  <b>${escapeHTML(personName(r.from))}:</b>
-                  <div>${escapeHTML(r.text)}</div>
-                  <small>${formatDate(r.at)}</small>
-                </div>
-              `).join("")}
-            </div>`
-          : "";
+      if(items.length === 0){
+        box.innerHTML = `<div class="empty">ما فيه رسائل للحذف.</div>`;
+        return;
+      }
 
-        return `
-          <article class="item-card" data-id="${item.id}">
-            <div class="item-head">
-              <div>
-                <h4 class="item-title">${escapeHTML(item.title)}</h4>
-                <div class="meta">
-                  ${typeLabel(item.type)} من ${personName(item.from)} إلى ${personName(item.to)}
-                  <br>
-                  ${formatDate(item.createdAtMs)}
-                </div>
-              </div>
-              <span class="badge ${item.status}">${statusLabel(item.status)}</span>
-            </div>
-
-            ${regret}
-            ${priority}
-            ${rewards}
-
-            <div class="item-body">${escapeHTML(item.message || "بدون شرح إضافي.")}</div>
-            ${promise}
-            ${replies}
-
-            <div class="actions">
-              ${actionButtons(item)}
-            </div>
-          </article>
-        `;
-      }).join("");
+      box.innerHTML = items.map(item=>renderItemCard(item, true)).join("");
     }
 
     function actionButtons(item){
@@ -1017,19 +1068,30 @@
       }
 
       if(item.from === currentUser && item.status === "pending"){
-        html += `<button class="btn danger small" data-action="delete_item">حذف</button>`;
+        html += `<button class="btn danger small" data-action="delete_item">حذف رسالتي</button>`;
       }
 
       return html;
     }
 
+    function adminButtons(){
+      return `
+        <button class="btn danger small" data-admin-action="admin_delete">حذف من الإدارة</button>
+        <button class="btn secondary small" data-admin-action="admin_pending">جعله بانتظار الرد</button>
+        <button class="btn secondary small" data-admin-action="admin_forgiven">جعله تم الصلح</button>
+      `;
+    }
+
     async function updateItem(item, patch){
-      const itemDoc = doc(db, "couple_apology", item.id);
-      await updateDoc(itemDoc, {
+      await updateDoc(doc(db, "couple_apology", item.id), {
         ...patch,
         updatedAt: serverTimestamp(),
         updatedAtMs: Date.now()
       });
+    }
+
+    async function deleteItem(id){
+      await deleteDoc(doc(db, "couple_apology", id));
     }
 
     document.querySelectorAll(".person-card").forEach(card=>{
@@ -1289,14 +1351,91 @@
         }
 
         if(action === "delete_item"){
-          if(confirm("متأكد تبي تحذف هذا الطلب؟")){
-            await deleteDoc(doc(db, "couple_apology", item.id));
+          if(confirm("متأكد تبي تحذف رسالتك؟")){
+            await deleteItem(item.id);
             showToast("تم الحذف");
           }
         }
       }catch(error){
         console.error(error);
         showToast("فشل التعديل، تأكد من الاتصال والصلاحيات");
+      }
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", ()=>{
+      const code = document.getElementById("adminCodeInput").value.trim();
+
+      if(code !== ADMIN_CODE){
+        showToast("رمز الإدارة خطأ");
+        return;
+      }
+
+      isAdmin = true;
+      localStorage.setItem("couple_admin_login", "yes");
+      document.getElementById("adminCodeInput").value = "";
+      renderAdmin();
+      showToast("تم دخول الإدارة");
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", ()=>{
+      isAdmin = false;
+      localStorage.removeItem("couple_admin_login");
+      renderAdmin();
+      showToast("تم الخروج من الإدارة");
+    });
+
+    document.getElementById("adminCards").addEventListener("click", async (e)=>{
+      const btn = e.target.closest("button[data-admin-action]");
+      if(!btn || !isAdmin) return;
+
+      const card = e.target.closest(".item-card");
+      const id = card.dataset.id;
+      const item = items.find(i=>i.id === id);
+      if(!item) return;
+
+      const action = btn.dataset.adminAction;
+
+      try{
+        if(action === "admin_delete"){
+          if(confirm("حذف هذا العنصر نهائيًا من الإدارة؟")){
+            await deleteItem(item.id);
+            showToast("تم الحذف من الإدارة");
+          }
+        }
+
+        if(action === "admin_pending"){
+          await updateItem(item, { status: "pending" });
+          showToast("تم تحويله إلى بانتظار الرد");
+        }
+
+        if(action === "admin_forgiven"){
+          await updateItem(item, { status: "forgiven" });
+          showToast("تم تحويله إلى تم الصلح");
+        }
+      }catch(error){
+        console.error(error);
+        showToast("فشل أمر الإدارة");
+      }
+    });
+
+    document.getElementById("deleteAllBtn").addEventListener("click", async ()=>{
+      if(!isAdmin) return;
+
+      const confirmText = prompt("للحذف الكامل اكتب: حذف الكل");
+
+      if(confirmText !== "حذف الكل"){
+        showToast("تم إلغاء الحذف");
+        return;
+      }
+
+      try{
+        for(const item of items){
+          await deleteItem(item.id);
+        }
+        showToast("تم حذف كل الرسائل");
+      }catch(error){
+        console.error(error);
+        showToast("فشل حذف الكل");
       }
     });
 
@@ -1323,6 +1462,7 @@
       setCloudStatus(true, "متصل بالسحابة - التحديث مباشر");
       renderStats();
       renderCards();
+      renderAdmin();
     }, (error)=>{
       console.error(error);
       setCloudStatus(false, "فشل الاتصال بالسحابة - راجع Firestore Rules");
@@ -1334,6 +1474,7 @@
     }
 
     renderStats();
+    renderAdmin();
   </script>
 </body>
 </html>
