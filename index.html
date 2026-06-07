@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سيف ويوري | الاعتذار والرضاوة</title>
+
+  <style>
+    :root{
+      --bg1:#16070f;
+      --bg2:#2a0f1e;
+      --card:rgba(255,255,255,.10);
+      --line:rgba(255,255,255,.18);
+      --text:#fff7fb;
+      --muted:#edcbd9;
+      --pink:#ff73b3;
+      --pink2:#ff4f9a;
+      --gold:#ffd17b;
+      --green:#8dffc7;
+      --red:#ff8f8f;
+      --shadow:0 24px 75px rgba(0,0,0,.38);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,115,179,.38), transparent 28%),
+        radial-gradient(circle at 90% 18%, rgba(255,209,123,.22), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(255,79,154,.16), transparent 35%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:radial-gradient(circle, rgba(255,255,255,.13) 1px, transparent 1.5px);
+      background-size:28px 28px;
+      opacity:.28;
+    }
+
+    .hidden{display:none!important}
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:26px 0;
+      position:relative;
+      z-index:1;
+    }
+
+    .auth-box{
+      width:min(900px, 92%);
+      background:linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      border-radius:34px;
+      box-shadow:var(--shadow);
+      padding:28px;
+      backdrop-filter:blur(18px);
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .auth-box::after{
+      content:"♡";
+      position:absolute;
+      left:20px;
+      top:-22px;
+      font-size:150px;
+      color:rgba(255,255,255,.055);
+      transform:rotate(-20deg);
+    }
+
+    .logo{
+      width:88px;
+      height:88px;
+      border-radius:28px;
+      margin:0 auto 14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#35111f;
+      font-size:44px;
+      box-shadow:0 16px 38px rgba(255,115,179,.28);
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(31px, 6vw, 58px);
+      letter-spacing:-1px;
+    }
+
+    .sub{
+      color:var(--muted);
+      margin:13px auto 22px;
+      line-height:1.9;
+      max-width:720px;
+      font-size:16px;
+    }
+
+    .choose-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+      margin:22px 0;
+    }
+
+    .person-card{
+      border:1px solid var(--line);
+      border-radius:25px;
+      padding:23px;
+      background:rgba(255,255,255,.09);
+      cursor:pointer;
+      transition:.25s ease;
+      position:relative;
+      min-height:155px;
+    }
+
+    .person-card:hover{
+      transform:translateY(-4px);
+      background:rgba(255,255,255,.14);
+    }
+
+    .person-card.active{
+      border-color:var(--pink);
+      box-shadow:0 0 0 4px rgba(255,115,179,.15), 0 18px 42px rgba(0,0,0,.26);
+    }
+
+    .check{
+      position:absolute;
+      top:16px;
+      left:16px;
+      width:31px;
+      height:31px;
+      border-radius:11px;
+      border:1px solid var(--line);
+      display:grid;
+      place-items:center;
+      color:transparent;
+      background:rgba(0,0,0,.18);
+      font-weight:900;
+    }
+
+    .person-card.active .check{
+      color:#35111f;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      border-color:transparent;
+    }
+
+    .avatar{
+      width:68px;
+      height:68px;
+      border-radius:23px;
+      display:grid;
+      place-items:center;
+      font-size:35px;
+      margin:0 auto 10px;
+      background:rgba(255,255,255,.12);
+    }
+
+    .person-card h2{margin:6px 0 4px;font-size:27px}
+    .person-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+
+    button,input,textarea,select{font:inherit}
+
+    .btn{
+      border:0;
+      border-radius:18px;
+      padding:14px 22px;
+      color:#35111f;
+      font-weight:900;
+      cursor:pointer;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      box-shadow:0 14px 34px rgba(255,115,179,.24);
+      transition:.2s ease;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:scale(.98)}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+    .btn.secondary{
+      color:var(--text);
+      background:rgba(255,255,255,.12);
+      box-shadow:none;
+      border:1px solid var(--line);
+    }
+
+    .btn.danger{
+      background:rgba(255,143,143,.16);
+      color:#ffdede;
+      border:1px solid rgba(255,143,143,.35);
+      box-shadow:none;
+    }
+
+    .small{
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:13px;
+    }
+
+    .wrap{
+      width:min(1140px, 93%);
+      margin:auto;
+      padding:30px 0 45px;
+      position:relative;
+      z-index:1;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .mini-logo{
+      width:57px;
+      height:57px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#35111f;
+      font-size:28px;
+      box-shadow:0 12px 30px rgba(255,115,179,.24);
+    }
+
+    .brand h2{margin:0;font-size:24px}
+    .brand p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+
+    .status{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.09);
+      color:#ffe6f1;
+      border-radius:999px;
+      padding:10px 13px;
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    .dot{
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--red);
+      box-shadow:0 0 0 4px rgba(255,143,143,.12);
+    }
+
+    .dot.ok{
+      background:var(--green);
+      box-shadow:0 0 0 4px rgba(141,255,199,.12);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.085);
+      border:1px solid var(--line);
+      border-radius:21px;
+      padding:16px;
+      backdrop-filter:blur(14px);
+    }
+
+    .stat b{display:block;font-size:29px;color:var(--gold)}
+    .stat span{color:var(--muted);font-size:13px}
+
+    .panel{
+      background:linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(16px);
+      overflow:hidden;
+    }
+
+    .nav{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      padding:12px;
+      border-bottom:1px solid var(--line);
+      background:rgba(0,0,0,.12);
+    }
+
+    .tab{
+      border:1px solid var(--line);
+      color:var(--text);
+      background:rgba(255,255,255,.08);
+      border-radius:17px;
+      padding:13px 10px;
+      cursor:pointer;
+      transition:.2s ease;
+      font-weight:900;
+    }
+
+    .tab.active{
+      color:#35111f;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      border-color:transparent;
+    }
+
+    .content{padding:20px}
+
+    .section-title{
+      margin:0 0 14px;
+      font-size:25px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    .field{margin-bottom:14px}
+
+    label{
+      display:block;
+      margin:0 0 8px;
+      color:#ffe3ee;
+      font-weight:900;
+      font-size:14px;
+    }
+
+    input,textarea,select{
+      width:100%;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.19);
+      color:var(--text);
+      border-radius:18px;
+      padding:14px 15px;
+      outline:none;
+      transition:.2s ease;
+    }
+
+    select option{color:#111}
+
+    textarea{
+      min-height:120px;
+      resize:vertical;
+      line-height:1.8;
+    }
+
+    input:focus,textarea:focus,select:focus{
+      border-color:rgba(255,115,179,.8);
+      box-shadow:0 0 0 4px rgba(255,115,179,.12);
+    }
+
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
+      margin-top:7px;
+    }
+
+    .templates,.chips,.filters,.actions{
+      display:flex;
+      gap:9px;
+      flex-wrap:wrap;
+    }
+
+    .templates{margin-bottom:14px}
+    .filters{margin-bottom:14px}
+
+    .chip,.filter-btn{
+      border:1px solid var(--line);
+      color:var(--text);
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+      padding:10px 13px;
+      cursor:pointer;
+      transition:.2s ease;
+      font-size:14px;
+    }
+
+    .chip.active,.filter-btn.active{
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#35111f;
+      border-color:transparent;
+      font-weight:900;
+    }
+
+    .cards{
+      display:grid;
+      gap:14px;
+    }
+
+    .empty{
+      text-align:center;
+      padding:35px 15px;
+      color:var(--muted);
+      border:1px dashed var(--line);
+      border-radius:24px;
+      background:rgba(255,255,255,.05);
+      line-height:1.8;
+    }
+
+    .item-card{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.085);
+      border-radius:24px;
+      padding:16px;
+      overflow:hidden;
+    }
+
+    .item-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .item-title{
+      margin:0;
+      font-size:20px;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+      line-height:1.8;
+    }
+
+    .badge{
+      display:inline-flex;
+      white-space:nowrap;
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:13px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.16);
+      color:#ffe3ee;
+    }
+
+    .badge.pending{color:#ffe9b8}
+    .badge.accepted{color:#c8ffdf}
+    .badge.needs_more{color:#ffd0d0}
+    .badge.done{color:#d7e4ff}
+    .badge.forgiven{color:#c6ffd9}
+
+    .item-body{
+      line-height:1.9;
+      color:#fff5fa;
+      white-space:pre-wrap;
+      margin:10px 0;
+    }
+
+    .reward-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:12px 0;
+    }
+
+    .reward{
+      background:rgba(255,209,123,.14);
+      border:1px solid rgba(255,209,123,.28);
+      color:#ffe7b0;
+      padding:8px 11px;
+      border-radius:999px;
+      font-size:13px;
+    }
+
+    .promise{
+      margin-top:10px;
+      padding:12px;
+      border-radius:18px;
+      background:rgba(255,115,179,.10);
+      border:1px solid rgba(255,115,179,.20);
+      color:#ffe8f2;
+      line-height:1.8;
+      white-space:pre-wrap;
+    }
+
+    .replies{
+      margin-top:13px;
+      display:grid;
+      gap:9px;
+    }
+
+    .reply{
+      background:rgba(0,0,0,.16);
+      border:1px solid var(--line);
+      border-radius:17px;
+      padding:11px 12px;
+      line-height:1.8;
+      white-space:pre-wrap;
+    }
+
+    .reply b{color:var(--gold)}
+    .reply small{color:var(--muted);display:block;margin-top:3px}
+
+    .toast{
+      position:fixed;
+      bottom:18px;
+      right:50%;
+      transform:translateX(50%) translateY(30px);
+      background:#fff;
+      color:#35111f;
+      padding:13px 18px;
+      border-radius:999px;
+      box-shadow:0 15px 45px rgba(0,0,0,.35);
+      opacity:0;
+      pointer-events:none;
+      transition:.25s ease;
+      z-index:20;
+      font-weight:900;
+      text-align:center;
+      max-width:92%;
+    }
+
+    .toast.show{
+      opacity:1;
+      transform:translateX(50%) translateY(0);
+    }
+
+    .footer-note{
+      color:var(--muted);
+      text-align:center;
+      margin-top:17px;
+      line-height:1.8;
+      font-size:13px;
+    }
+
+    @media(max-width:760px){
+      .choose-grid,.grid-2,.stats{grid-template-columns:1fr}
+      .nav{grid-template-columns:1fr 1fr}
+      .content{padding:14px}
+      .auth-box{padding:20px}
+      .item-head{display:block}
+      .badge{margin-top:10px}
+      .topbar{align-items:flex-start}
+    }
+  </style>
+</head>
+
+<body>
+
+  <main id="authScreen" class="hero">
+    <section class="auth-box">
+      <div class="logo">♡</div>
+      <h1>صفحة الصلح بين سيف ويوري</h1>
+      <p class="sub">
+        اختار مين أنت، وبعدها تقدر تقدم اعتذار أو تكتب طلبات رضاوة.
+        كل شيء محفوظ سحابيًا ويظهر للطرفين.
+      </p>
+
+      <div class="choose-grid">
+        <div class="person-card" data-user="saif">
+          <div class="check">✓</div>
+          <div class="avatar">🖤</div>
+          <h2>سيف</h2>
+          <p>ادخل باسم سيف وقدم اعتذار أو رد على يوري.</p>
+        </div>
+
+        <div class="person-card" data-user="yuri">
+          <div class="check">✓</div>
+          <div class="avatar">🌷</div>
+          <h2>يوري</h2>
+          <p>ادخلي باسم يوري وقدمي اعتذار أو طلب رضاوة.</p>
+        </div>
+      </div>
+
+      <button id="enterBtn" class="btn">دخول</button>
+      <p class="footer-note">لازم تختار مربع سيف أو يوري قبل الدخول.</p>
+    </section>
+  </main>
+
+  <main id="appScreen" class="wrap hidden">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mini-logo">♡</div>
+        <div>
+          <h2>سيف ويوري | الاعتذار والرضاوة</h2>
+          <p id="loginInfo">أنت داخل الآن</p>
+          <span class="status">
+            <span id="cloudDot" class="dot"></span>
+            <span id="cloudStatus">جاري الاتصال بالسحابة...</span>
+          </span>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn secondary">تغيير الطرف</button>
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <b id="statAll">0</b>
+        <span>كل الرسائل</span>
+      </div>
+      <div class="stat">
+        <b id="statPending">0</b>
+        <span>بانتظار الرد</span>
+      </div>
+      <div class="stat">
+        <b id="statForgiven">0</b>
+        <span>تم الصلح</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <nav class="nav">
+        <button class="tab active" data-tab="apology">تقديم اعتذار</button>
+        <button class="tab" data-tab="request">طلبات رضاوة</button>
+        <button class="tab" data-tab="list">قائمة النتائج</button>
+        <button class="tab" data-tab="settings">الإعدادات</button>
+      </nav>
+
+      <div class="content">
+        <section id="tab-apology">
+          <h3 class="section-title">قدّم اعتذار مرتب</h3>
+
+          <div class="templates">
+            <button class="btn secondary small template" data-text="أنا آسف من قلبي، أدري إني زعلتك، وما كان قصدي أجرحك. أبي فرصة أصلح اللي صار وأثبت لك إنك مهم/مهمة عندي.">اعتذار ناعم</button>
+            <button class="btn secondary small template" data-text="أعرف إن الخطأ مني، وما أبي أبرر. أبي أعتذر بصدق، وأوعدك إني أتعلم من اللي صار وما أكرره.">اعتذار صريح</button>
+            <button class="btn secondary small template" data-text="زعلِك يهمني، ورضاك أغلى عندي. سامحيني/سامحني، وخليني أعوضك بالطريقة اللي ترضيك.">طلب سماح</button>
+          </div>
+
+          <form id="apologyForm">
+            <div class="grid-2">
+              <div class="field">
+                <label>عنوان الاعتذار</label>
+                <input id="apologyTitle" placeholder="مثال: اعتذار من القلب" />
+              </div>
+              <div class="field">
+                <label>درجة الندم</label>
+                <select id="regretLevel">
+                  <option value="10">10 / 10 - ندمان مرة</option>
+                  <option value="9">9 / 10 - ندمان</option>
+                  <option value="8">8 / 10 - أبي أصلح</option>
+                  <option value="7">7 / 10 - فهمت الغلط</option>
+                  <option value="6">6 / 10 - أحتاج أوضح أكثر</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>نص الاعتذار</label>
+              <textarea id="apologyMessage" required placeholder="اكتب الاعتذار هنا..."></textarea>
+            </div>
+
+            <div class="field">
+              <label>الوعد بعد الاعتذار</label>
+              <textarea id="apologyPromise" placeholder="مثال: أوعدك أسمعك أكثر، وأهتم بتفاصيلك، وما أكرر اللي صار."></textarea>
+            </div>
+
+            <button id="sendApologyBtn" class="btn" type="submit">إرسال الاعتذار</button>
+          </form>
+        </section>
+
+        <section id="tab-request" class="hidden">
+          <h3 class="section-title">اكتب طلبات الرضاوة</h3>
+          <p class="hint">هنا الطرف الزعلان يكتب وش يرضيه، والطرف الثاني يقدر يقبل وينفذ.</p>
+
+          <form id="requestForm">
+            <div class="field">
+              <label>اختر طلبات جاهزة</label>
+              <div class="chips" id="rewardChips">
+                <button type="button" class="chip" data-reward="رسالة اعتذار طويلة">رسالة اعتذار طويلة</button>
+                <button type="button" class="chip" data-reward="مكالمة هادئة">مكالمة هادئة</button>
+                <button type="button" class="chip" data-reward="طلعة بسيطة">طلعة بسيطة</button>
+                <button type="button" class="chip" data-reward="هدية رمزية">هدية رمزية</button>
+                <button type="button" class="chip" data-reward="اهتمام أكثر">اهتمام أكثر</button>
+                <button type="button" class="chip" data-reward="عدم تكرار الغلط">عدم تكرار الغلط</button>
+                <button type="button" class="chip" data-reward="ورد">ورد</button>
+                <button type="button" class="chip" data-reward="كلام يطمن">كلام يطمن</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>طلب مخصص</label>
+                <input id="customReward" placeholder="مثال: أبي اهتمام بالردود لمدة أسبوع" />
+              </div>
+              <div class="field">
+                <label>أهمية الطلب</label>
+                <select id="requestPriority">
+                  <option value="عادي">عادي</option>
+                  <option value="مهم">مهم</option>
+                  <option value="مهم جدًا">مهم جدًا</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>شرح بسيط</label>
+              <textarea id="requestMessage" placeholder="اكتب ليش هذا الشي يرضيك..."></textarea>
+            </div>
+
+            <button id="sendRequestBtn" class="btn" type="submit">إرسال طلب الرضاوة</button>
+          </form>
+        </section>
+
+        <section id="tab-list" class="hidden">
+          <h3 class="section-title">قائمة النتائج للطرفين</h3>
+
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="apology">الاعتذارات</button>
+            <button class="filter-btn" data-filter="request">طلبات الرضاوة</button>
+            <button class="filter-btn" data-filter="pending">بانتظار الرد</button>
+            <button class="filter-btn" data-filter="mine">مرسلة مني</button>
+          </div>
+
+          <div id="cards" class="cards"></div>
+        </section>
+
+        <section id="tab-settings" class="hidden">
+          <h3 class="section-title">الإعدادات</h3>
+          <p class="hint">
+            الحفظ سحابي على Firebase Firestore. زر التصدير ينسخ نسخة احتياطية من البيانات الظاهرة.
+          </p>
+
+          <div class="actions">
+            <button id="exportBtn" class="btn secondary">نسخ نسخة احتياطية</button>
+          </div>
+
+          <div class="field" style="margin-top:16px;">
+            <label>النسخة الاحتياطية</label>
+            <textarea id="backupBox" readonly placeholder="تظهر هنا النسخة بعد الضغط على زر النسخ."></textarea>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">تم</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWANCKDE5YhgvixWiXhEeQaCKIuRgXkmc",
+      authDomain: "styyy-bdf12.firebaseapp.com",
+      projectId: "styyy-bdf12",
+      storageBucket: "styyy-bdf12.firebasestorage.app",
+      messagingSenderId: "334828874706",
+      appId: "1:334828874706:web:1c91817c1b1b95724ef60b",
+      measurementId: "G-0CGYX3Z92P"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const itemsRef = collection(db, "couple_apology");
+
+    const PEOPLE = {
+      saif: { name: "سيف", emoji: "🖤" },
+      yuri: { name: "يوري", emoji: "🌷" }
+    };
+
+    let selectedUser = null;
+    let currentUser = localStorage.getItem("current_apology_user") || null;
+    let activeTab = "apology";
+    let activeFilter = "all";
+    let selectedRewards = new Set();
+    let items = [];
+    let cloudReady = false;
+
+    const authScreen = document.getElementById("authScreen");
+    const appScreen = document.getElementById("appScreen");
+    const enterBtn = document.getElementById("enterBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginInfo = document.getElementById("loginInfo");
+    const toast = document.getElementById("toast");
+    const cloudDot = document.getElementById("cloudDot");
+    const cloudStatus = document.getElementById("cloudStatus");
+
+    function setCloudStatus(ok, text){
+      cloudReady = ok;
+      cloudDot.classList.toggle("ok", ok);
+      cloudStatus.textContent = text;
+      document.getElementById("sendApologyBtn").disabled = !ok;
+      document.getElementById("sendRequestBtn").disabled = !ok;
+    }
+
+    function uid(){
+      return "id_" + Date.now() + "_" + Math.random().toString(16).slice(2);
+    }
+
+    function otherOf(user){
+      return user === "saif" ? "yuri" : "saif";
+    }
+
+    function personName(user){
+      return PEOPLE[user]?.name || user;
+    }
+
+    function escapeHTML(text){
+      return String(text || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function formatDate(value){
+      try{
+        const date = value ? new Date(value) : new Date();
+        return date.toLocaleString("ar-SA", {
+          year:"numeric",
+          month:"long",
+          day:"numeric",
+          hour:"2-digit",
+          minute:"2-digit"
+        });
+      }catch(e){
+        return "";
+      }
+    }
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 1700);
+    }
+
+    function openApp(user){
+      currentUser = user;
+      localStorage.setItem("current_apology_user", user);
+      authScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      loginInfo.textContent = `أنت داخل باسم ${personName(currentUser)} — الطرف الثاني ${personName(otherOf(currentUser))}`;
+      renderStats();
+      switchTab(activeTab);
+      renderCards();
+    }
+
+    function logout(){
+      currentUser = null;
+      selectedUser = null;
+      localStorage.removeItem("current_apology_user");
+      appScreen.classList.add("hidden");
+      authScreen.classList.remove("hidden");
+      document.querySelectorAll(".person-card").forEach(c=>c.classList.remove("active"));
+    }
+
+    function switchTab(tab){
+      activeTab = tab;
+      document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab === tab));
+      ["apology","request","list","settings"].forEach(t=>{
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      if(tab === "list") renderCards();
+    }
+
+    function renderStats(){
+      document.getElementById("statAll").textContent = items.length;
+      document.getElementById("statPending").textContent = items.filter(i=>i.status === "pending" || i.status === "needs_more").length;
+      document.getElementById("statForgiven").textContent = items.filter(i=>i.status === "forgiven" || i.status === "accepted").length;
+    }
+
+    function statusLabel(status){
+      const map = {
+        pending: "بانتظار الرد",
+        accepted: "تم القبول",
+        needs_more: "يحتاج كلام أكثر",
+        done: "تم التنفيذ",
+        forgiven: "تم الصلح"
+      };
+      return map[status] || status;
+    }
+
+    function typeLabel(type){
+      return type === "apology" ? "اعتذار" : "طلب رضاوة";
+    }
+
+    function filteredItems(){
+      let arr = [...items];
+
+      if(activeFilter === "apology") arr = arr.filter(i=>i.type === "apology");
+      if(activeFilter === "request") arr = arr.filter(i=>i.type === "request");
+      if(activeFilter === "pending") arr = arr.filter(i=>i.status === "pending" || i.status === "needs_more");
+      if(activeFilter === "mine") arr = arr.filter(i=>i.from === currentUser);
+
+      return arr;
+    }
+
+    function renderCards(){
+      const box = document.getElementById("cards");
+      if(!box) return;
+
+      const arr = filteredItems();
+
+      if(arr.length === 0){
+        box.innerHTML = `<div class="empty">ما فيه شيء هنا للحين. ابدأ باعتذار أو طلب رضاوة ♡</div>`;
+        return;
+      }
+
+      box.innerHTML = arr.map(item=>{
+        const rewards = item.rewards?.length
+          ? `<div class="reward-list">${item.rewards.map(r=>`<span class="reward">${escapeHTML(r)}</span>`).join("")}</div>`
+          : "";
+
+        const promise = item.promise
+          ? `<div class="promise"><b>الوعد:</b><br>${escapeHTML(item.promise)}</div>`
+          : "";
+
+        const regret = item.regret
+          ? `<div class="hint">درجة الندم: ${escapeHTML(item.regret)} / 10</div>`
+          : "";
+
+        const priority = item.priority
+          ? `<div class="hint">الأهمية: ${escapeHTML(item.priority)}</div>`
+          : "";
+
+        const replies = item.replies?.length
+          ? `<div class="replies">
+              ${item.replies.map(r=>`
+                <div class="reply">
+                  <b>${escapeHTML(personName(r.from))}:</b>
+                  <div>${escapeHTML(r.text)}</div>
+                  <small>${formatDate(r.at)}</small>
+                </div>
+              `).join("")}
+            </div>`
+          : "";
+
+        return `
+          <article class="item-card" data-id="${item.id}">
+            <div class="item-head">
+              <div>
+                <h4 class="item-title">${escapeHTML(item.title)}</h4>
+                <div class="meta">
+                  ${typeLabel(item.type)} من ${personName(item.from)} إلى ${personName(item.to)}
+                  <br>
+                  ${formatDate(item.createdAtMs)}
+                </div>
+              </div>
+              <span class="badge ${item.status}">${statusLabel(item.status)}</span>
+            </div>
+
+            ${regret}
+            ${priority}
+            ${rewards}
+
+            <div class="item-body">${escapeHTML(item.message || "بدون شرح إضافي.")}</div>
+            ${promise}
+            ${replies}
+
+            <div class="actions">
+              ${actionButtons(item)}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function actionButtons(item){
+      let html = "";
+
+      html += `<button class="btn secondary small" data-action="reply">رد</button>`;
+
+      if(item.type === "apology"){
+        if(currentUser === item.to && item.status === "pending"){
+          html += `<button class="btn small" data-action="accept_apology">قبول الاعتذار</button>`;
+          html += `<button class="btn secondary small" data-action="need_more">أحتاج كلام أكثر</button>`;
+        }
+
+        if(currentUser === item.from && item.status === "needs_more"){
+          html += `<button class="btn small" data-action="send_more">إرسال توضيح</button>`;
+        }
+      }
+
+      if(item.type === "request"){
+        if(currentUser === item.to && item.status === "pending"){
+          html += `<button class="btn small" data-action="accept_request">قبول الرضاوة</button>`;
+        }
+
+        if(currentUser === item.to && item.status === "accepted"){
+          html += `<button class="btn small" data-action="mark_done">تم تنفيذ الرضاوة</button>`;
+        }
+
+        if(currentUser === item.from && item.status === "done"){
+          html += `<button class="btn small" data-action="confirm_forgiven">تم الرضا والصلح</button>`;
+        }
+      }
+
+      if(item.from === currentUser && item.status === "pending"){
+        html += `<button class="btn danger small" data-action="delete_item">حذف</button>`;
+      }
+
+      return html;
+    }
+
+    async function updateItem(item, patch){
+      const itemDoc = doc(db, "couple_apology", item.id);
+      await updateDoc(itemDoc, {
+        ...patch,
+        updatedAt: serverTimestamp(),
+        updatedAtMs: Date.now()
+      });
+    }
+
+    document.querySelectorAll(".person-card").forEach(card=>{
+      card.addEventListener("click", ()=>{
+        selectedUser = card.dataset.user;
+        document.querySelectorAll(".person-card").forEach(c=>c.classList.remove("active"));
+        card.classList.add("active");
+      });
+    });
+
+    enterBtn.addEventListener("click", ()=>{
+      if(!selectedUser){
+        showToast("اختار سيف أو يوري أول");
+        return;
+      }
+      openApp(selectedUser);
+    });
+
+    logoutBtn.addEventListener("click", logout);
+
+    document.querySelectorAll(".tab").forEach(btn=>{
+      btn.addEventListener("click", ()=> switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".template").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        document.getElementById("apologyMessage").value = btn.dataset.text;
+        showToast("تم وضع نص الاعتذار");
+      });
+    });
+
+    document.getElementById("apologyForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+
+      if(!cloudReady){
+        showToast("السحابة غير متصلة، تأكد من Firestore Rules");
+        return;
+      }
+
+      const title = document.getElementById("apologyTitle").value.trim() || "اعتذار من القلب";
+      const message = document.getElementById("apologyMessage").value.trim();
+      const promise = document.getElementById("apologyPromise").value.trim();
+      const regret = document.getElementById("regretLevel").value;
+
+      if(!message){
+        showToast("اكتب نص الاعتذار");
+        return;
+      }
+
+      try{
+        document.getElementById("sendApologyBtn").disabled = true;
+
+        await addDoc(itemsRef, {
+          type: "apology",
+          from: currentUser,
+          to: otherOf(currentUser),
+          title,
+          message,
+          promise,
+          regret,
+          priority: "",
+          rewards: [],
+          status: "pending",
+          replies: [],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          createdAtMs: Date.now(),
+          updatedAtMs: Date.now()
+        });
+
+        e.target.reset();
+        switchTab("list");
+        showToast("تم إرسال الاعتذار سحابيًا");
+      }catch(error){
+        console.error(error);
+        showToast("فشل الإرسال، راجع Firestore Rules");
+      }finally{
+        document.getElementById("sendApologyBtn").disabled = false;
+      }
+    });
+
+    document.querySelectorAll("#rewardChips .chip").forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        const value = chip.dataset.reward;
+        if(selectedRewards.has(value)){
+          selectedRewards.delete(value);
+          chip.classList.remove("active");
+        }else{
+          selectedRewards.add(value);
+          chip.classList.add("active");
+        }
+      });
+    });
+
+    document.getElementById("requestForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+
+      if(!cloudReady){
+        showToast("السحابة غير متصلة، تأكد من Firestore Rules");
+        return;
+      }
+
+      const custom = document.getElementById("customReward").value.trim();
+      const message = document.getElementById("requestMessage").value.trim();
+      const priority = document.getElementById("requestPriority").value;
+      const rewards = [...selectedRewards];
+
+      if(custom) rewards.push(custom);
+
+      if(rewards.length === 0 && !message){
+        showToast("اكتب طلب رضاوة أو شرح");
+        return;
+      }
+
+      try{
+        document.getElementById("sendRequestBtn").disabled = true;
+
+        await addDoc(itemsRef, {
+          type: "request",
+          from: currentUser,
+          to: otherOf(currentUser),
+          title: "طلب رضاوة",
+          message,
+          promise: "",
+          regret: "",
+          priority,
+          rewards,
+          status: "pending",
+          replies: [],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          createdAtMs: Date.now(),
+          updatedAtMs: Date.now()
+        });
+
+        e.target.reset();
+        selectedRewards.clear();
+        document.querySelectorAll("#rewardChips .chip").forEach(c=>c.classList.remove("active"));
+        switchTab("list");
+        showToast("تم إرسال طلب الرضاوة سحابيًا");
+      }catch(error){
+        console.error(error);
+        showToast("فشل الإرسال، راجع Firestore Rules");
+      }finally{
+        document.getElementById("sendRequestBtn").disabled = false;
+      }
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active", b === btn));
+        renderCards();
+      });
+    });
+
+    document.getElementById("cards").addEventListener("click", async (e)=>{
+      const btn = e.target.closest("button[data-action]");
+      if(!btn) return;
+
+      const card = e.target.closest(".item-card");
+      const id = card.dataset.id;
+      const item = items.find(i=>i.id === id);
+      if(!item) return;
+
+      const action = btn.dataset.action;
+
+      try{
+        if(action === "reply"){
+          const text = prompt("اكتب ردك:");
+          if(text && text.trim()){
+            await updateItem(item, {
+              replies: [...(item.replies || []), {
+                from: currentUser,
+                text: text.trim(),
+                at: new Date().toISOString()
+              }]
+            });
+            showToast("تم إرسال الرد");
+          }
+        }
+
+        if(action === "accept_apology"){
+          await updateItem(item, {
+            status: "accepted",
+            replies: [...(item.replies || []), {
+              from: currentUser,
+              text: "قبلت الاعتذار، والأهم ما يتكرر الزعل.",
+              at: new Date().toISOString()
+            }]
+          });
+          showToast("تم قبول الاعتذار");
+        }
+
+        if(action === "need_more"){
+          const text = prompt("وش تحتاج من الطرف الثاني يوضحه؟") || "أحتاج كلام أكثر وتوضيح أكبر.";
+          await updateItem(item, {
+            status: "needs_more",
+            replies: [...(item.replies || []), {
+              from: currentUser,
+              text,
+              at: new Date().toISOString()
+            }]
+          });
+          showToast("تم إرسال الطلب");
+        }
+
+        if(action === "send_more"){
+          const text = prompt("اكتب توضيحك الإضافي:");
+          if(text && text.trim()){
+            await updateItem(item, {
+              status: "pending",
+              replies: [...(item.replies || []), {
+                from: currentUser,
+                text: text.trim(),
+                at: new Date().toISOString()
+              }]
+            });
+            showToast("تم إرسال التوضيح");
+          }
+        }
+
+        if(action === "accept_request"){
+          await updateItem(item, {
+            status: "accepted",
+            replies: [...(item.replies || []), {
+              from: currentUser,
+              text: "قبلت طلب الرضاوة وبحاول أنفذه بالطريقة اللي ترضيك.",
+              at: new Date().toISOString()
+            }]
+          });
+          showToast("تم قبول طلب الرضاوة");
+        }
+
+        if(action === "mark_done"){
+          await updateItem(item, {
+            status: "done",
+            replies: [...(item.replies || []), {
+              from: currentUser,
+              text: "تم تنفيذ الرضاوة، وبانتظار رضاك.",
+              at: new Date().toISOString()
+            }]
+          });
+          showToast("تم وضعه كمنفذ");
+        }
+
+        if(action === "confirm_forgiven"){
+          await updateItem(item, {
+            status: "forgiven",
+            replies: [...(item.replies || []), {
+              from: currentUser,
+              text: "تم الرضا والصلح، الله لا يجيب الزعل بيننا.",
+              at: new Date().toISOString()
+            }]
+          });
+          showToast("تم الصلح");
+        }
+
+        if(action === "delete_item"){
+          if(confirm("متأكد تبي تحذف هذا الطلب؟")){
+            await deleteDoc(doc(db, "couple_apology", item.id));
+            showToast("تم الحذف");
+          }
+        }
+      }catch(error){
+        console.error(error);
+        showToast("فشل التعديل، تأكد من الاتصال والصلاحيات");
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", async ()=>{
+      const data = JSON.stringify(items, null, 2);
+      document.getElementById("backupBox").value = data;
+
+      try{
+        await navigator.clipboard.writeText(data);
+        showToast("تم نسخ النسخة الاحتياطية");
+      }catch(e){
+        showToast("ظهرت النسخة في المربع");
+      }
+    });
+
+    const q = query(itemsRef, orderBy("createdAtMs", "desc"));
+
+    onSnapshot(q, (snapshot)=>{
+      items = snapshot.docs.map(d=>({
+        id: d.id,
+        ...d.data()
+      }));
+
+      setCloudStatus(true, "متصل بالسحابة - التحديث مباشر");
+      renderStats();
+      renderCards();
+    }, (error)=>{
+      console.error(error);
+      setCloudStatus(false, "فشل الاتصال بالسحابة - راجع Firestore Rules");
+      showToast("فشل الاتصال بالسحابة");
+    });
+
+    if(currentUser && PEOPLE[currentUser]){
+      openApp(currentUser);
+    }
+
+    renderStats();
+  </script>
+</body>
+</html>
